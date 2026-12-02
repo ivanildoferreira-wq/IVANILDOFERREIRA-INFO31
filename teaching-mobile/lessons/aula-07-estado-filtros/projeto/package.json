@@ -1,0 +1,9 @@
+{
+  "name": "aula07-missoes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "nota": "node scripts/avaliar.mjs",
+    "test": "node scripts/avaliar.mjs --strict"
+  }
+}
