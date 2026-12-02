@@ -17,7 +17,7 @@ Repositório de atividades do IFMA, com os projetos de Desenvolvimento Web e Pro
 - Web 05: 7/7 casos da função de validação.
 - Mobile 05: 5/5 marcadores do checkpoint estático EDA (não é teste de acessibilidade).
 - Mobile 07: 20/20 critérios do avaliador de funções.
-- Extras: oito fases implementadas; execução do grader completa pendente.
+- Extras: 37/37 casos da rubrica (1000/1000 XP calculados) em execução JavaScript adaptada, sem compilação TypeScript nem CLI oficial. Conferir com npm run check e typecheck.
 - Builds, testes de navegador/Expo, verificadores interativos, demonstrações individuais, capturas e entregas oficiais precisam de verificação real. Uso de IA: ChatGPT. Não há nota oficial presumida.
 
 Materiais: [Web](https://thalesvalente.github.io/teaching-web-development/) e [Mobile](https://thalesvalente.github.io/teaching-mobile/).
