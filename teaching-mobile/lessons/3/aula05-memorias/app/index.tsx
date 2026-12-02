@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CartaoMemoria } from "../components/CartaoMemoria";
 import { MEMORIAS } from "../src/dominio";
@@ -19,6 +19,7 @@ export default function Index() {
         <Text style={styles.titulo}>Memórias Quilombolas</Text>
         <Text style={styles.introducao}>Selecione um registro fictício para visualizar seus detalhes.</Text>
 
+        <Image source={require("../assets/images/arquivo-didatico.png")} accessible={false} resizeMode="contain" style={{width:"100%",height:140,marginTop:12}} />
         <View style={styles.lista}>
           {MEMORIAS.map((memoria) => (
             <CartaoMemoria
@@ -35,6 +36,7 @@ export default function Index() {
             <Text style={styles.rotulo}>MEMÓRIA SELECIONADA</Text>
             <Text style={styles.tituloDetalhes}>{memoriaSelecionada.titulo}</Text>
             <Text style={styles.texto}>{memoriaSelecionada.resumo}</Text>
+            {memoriaSelecionada.ano !== undefined && <Text style={styles.texto}>Ano: {memoriaSelecionada.ano}</Text>}
           </View>
         ) : (
           <Text style={styles.vazio}>Nenhuma memória selecionada.</Text>

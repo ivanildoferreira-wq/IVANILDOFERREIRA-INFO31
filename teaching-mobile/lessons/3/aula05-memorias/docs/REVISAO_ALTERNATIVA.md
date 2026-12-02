@@ -1,0 +1,3 @@
+# Trilha alternativa — Memórias
+
+Os cinco TODOs da Aula 04 e as melhorias de imagem e acessibilidade da Aula 05 foram implementados por revisão de código, com auxílio de ChatGPT. A trilha principal identificada pelos documentos existentes é EDA. Não há dados que confirmem participação na trilha alternativa, teste por outra equipe ou captura real. Não preencher tickets pessoais em nome de quem não participou. Conferir no Expo antes de declarar execução.

@@ -1,24 +1,11 @@
 # M1 — Scanner de Barreiras
 
-**Regra:** durante os primeiros 60 segundos, não altere o código. Use o app.
+Auditoria retrospectiva por leitura do código anterior à integração (não é observação presencial de 60 segundos). A equipe deve confirmar na interface.
 
-| # | Barreira observada | Evidência concreta | Quem pode ser prejudicado? | Prioridade |
-|---|---|---|---|---|
-| 1 |  |  |  | alta / média / baixa |
-| 2 |  |  |  | alta / média / baixa |
-| 3 |  |  |  | alta / média / baixa |
-| 4 |  |  |  | alta / média / baixa |
+| Barreira identificada no código anterior | Evidência | Impacto | Prioridade |
+|---|---|---|---|
+| Imagem didática local não utilizada | app/index.tsx não importava Image | contextualização e hierarquia visual | média |
+| Controles sem quebra de linha | flexDirection row, sem flexWrap | telas estreitas e texto ampliado | alta |
+| Contraste potencialmente reduzido quando filtro ativo e pressionado | fundo claro aplicado após estilo ativo, texto branco mantido | baixa visão | alta |
 
-## Duas barreiras que vamos corrigir primeiro
-
-1. 
-2. 
-
-## Perguntas de apoio
-
-- O que parece acionável?
-- O toque dá uma resposta perceptível?
-- Algum estado importante depende só de cor?
-- O conteúdo está apertado ou sem hierarquia?
-- A ação teria um nome compreensível para um leitor de tela?
-- O alvo de toque parece pequeno?
+Correções: flexWrap nos controles; feedback pressed por opacidade sem trocar fundo ativo por claro; imagem local decorativa. O filtro continua alternando todos/atenção e os indicadores são informativos. Teste visual e observação por pares precisam ser registrados pela equipe; nenhuma captura foi fabricada.

@@ -8,8 +8,7 @@ import {
   View,
 } from "react-native";
 
-// TODO 1: troque string por "Relato" | "Lugar" | "Celebração".
-type CategoriaMemoria = string;
+type CategoriaMemoria = "Relato" | "Lugar" | "Celebração";
 
 interface Memoria {
   id: number;
@@ -17,7 +16,7 @@ interface Memoria {
   comunidade: string;
   categoria: CategoriaMemoria;
   resumo: string;
-  // TODO 2: acrescente ano como propriedade number opcional.
+  ano?: number;
 }
 
 // Dados inteiramente fictícios para uso didático.
@@ -27,6 +26,7 @@ const MEMORIAS: Memoria[] = [
     titulo: "História do caminho antigo",
     comunidade: "Comunidade Fictícia A",
     categoria: "Relato",
+    ano: 1998,
     resumo: "Um relato simulado sobre caminhos usados entre casas e roçados.",
   },
   {
@@ -41,9 +41,14 @@ const MEMORIAS: Memoria[] = [
     titulo: "Celebração da colheita",
     comunidade: "Comunidade Fictícia C",
     categoria: "Celebração",
+    ano: 2015,
     resumo: "Um registro simulado sobre partilha, música e memória coletiva.",
   },
 ];
+
+function criarLegenda(memoria: Memoria): string {
+  return `${memoria.categoria} · ${memoria.comunidade}${memoria.ano !== undefined ? ` · ${memoria.ano}` : ""}`;
+}
 
 type CartaoMemoriaProps = {
   memoria: Memoria;
@@ -62,9 +67,9 @@ function CartaoMemoria({
       style={[styles.cartao, selecionada && styles.cartaoSelecionado]}
     >
       <Text style={styles.tituloCartao}>{memoria.titulo}</Text>
-      {/* TODO 3: crie criarLegenda(memoria: Memoria): string e use aqui. */}
+      
       <Text style={styles.legenda}>
-        {memoria.categoria} · {memoria.comunidade}
+        {criarLegenda(memoria)}
       </Text>
       <Text style={styles.acao}>
         {selecionada ? "Toque para fechar" : "Toque para conhecer"}
@@ -81,8 +86,7 @@ export default function Index() {
   );
 
   function alternarSelecao(id: number): void {
-    // TODO 4: se o mesmo id já estiver selecionado, grave null.
-    setIdSelecionada(id);
+    setIdSelecionada(atual => atual === id ? null : id);
   }
 
   return (
@@ -114,7 +118,7 @@ export default function Index() {
             <Text style={styles.textoDetalhes}>
               {memoriaSelecionada.resumo}
             </Text>
-            {/* TODO 5: mostre o ano somente quando ele existir. */}
+            {memoriaSelecionada.ano !== undefined && <Text style={styles.textoDetalhes}>Ano: {memoriaSelecionada.ano}</Text>}
           </View>
         ) : (
           <Text style={styles.vazio}>Nenhuma memória selecionada.</Text>

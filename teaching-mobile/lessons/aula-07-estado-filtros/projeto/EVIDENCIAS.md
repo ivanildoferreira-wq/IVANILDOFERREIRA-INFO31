@@ -4,12 +4,12 @@ Preencha a ficha interativa para registrar nomes e autoavaliação. Este roteiro
 
 | Informação | Registro da equipe |
 |---|---|
-| Trilha | Memórias / EDA |
-| Commit avaliado | Pendente |
-| Arquivos alterados | Pendente |
+| Trilha | EDA (aplicativo); rubrica técnica testa ambas |
+| Commit avaliado | b36b705ce8ae692e7afdbe9b202b3350697dd3c7 |
+| Arquivos alterados | src/missoes.mjs; integração no app EDA |
 | Nota de `npm run nota` | Pendente / 10,0 |
-| Critérios que passaram | Pendente |
-| Critérios ainda pendentes ou falhando | Pendente |
+| Critérios que passaram | 20/20 na execução isolada da rubrica |
+| Critérios ainda pendentes ou falhando | Nenhum na lógica; interface ainda não verificada |
 | Dispositivo, navegador, orientação e largura | Pendente |
 
 ## Testes observados no app
@@ -29,19 +29,15 @@ Preencha a ficha interativa para registrar nomes e autoavaliação. Este roteiro
 
 Qual mudança resolveu o problema? Por que o filtro não deve apagar a coleção?
 
-Pendente.
+A busca normaliza título e termo e combina os critérios por interseção. A coleção original permanece intacta para restaurar todos os registros ao limpar. Resumo e lista derivam do mesmo recorte; IDs permanecem estáveis.
 
 ## Uso de IA
 
-Ferramenta, tarefa, parte aproveitada, alterações humanas e verificação executada. Se não usou, registre “Não utilizada”.
-
-Pendente.
+ChatGPT: revisão, implementação e execução isolada dos 20 critérios. Alterações humanas posteriores e validação visual ainda não registradas.
 
 ## Próxima ação
 
-Registre o próximo ajuste ou teste, incluindo o que ainda não foi executado em dispositivo real.
-
-Pendente.
+Executar npm run nota para gerar relatório, npm run web e typecheck, conferir retorno e estados em dispositivo real e exportar ficha.
 
 ## Registro da revisão técnica — 02/12/2026
 - Código avaliado: commit b36b705ce8ae692e7afdbe9b202b3350697dd3c7.
