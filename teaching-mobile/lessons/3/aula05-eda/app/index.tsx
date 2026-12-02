@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { CartaoIndicador } from "../components/CartaoIndicador";
 import { INDICADORES } from "../src/dominio";
 
 export default function Index() {
+  const router = useRouter();
   const [somenteAtencao, setSomenteAtencao] = useState<boolean>(false);
   const indicadoresVisiveis = somenteAtencao
     ? INDICADORES.filter((indicador) => indicador.situacao === "atencao")
@@ -20,6 +22,11 @@ export default function Index() {
         <Text style={styles.introducao}>Indicadores simulados de permanência estudantil.</Text>
         <Text style={styles.aviso}>DADOS FICTÍCIOS E AGREGADOS · Não representam uma turma real.</Text>
 
+        <Image source={require("../assets/images/painel-didatico.png")} style={{width:"100%",height:140,marginTop:12}} accessible={false} resizeMode="contain" />
+        <View style={styles.controles}>
+          <Pressable accessibilityRole="button" onPress={() => router.push("/acoes")} style={({pressed}) => [styles.botao, pressed && styles.botaoPressionado]}><Text style={styles.textoBotao}>Ações de apoio</Text></Pressable>
+          <Pressable accessibilityRole="button" onPress={() => router.push("/indicadores")} style={({pressed}) => [styles.botao, pressed && styles.botaoPressionado]}><Text style={styles.textoBotao}>Explorar dados</Text></Pressable>
+        </View>
         <View style={styles.controles}>
           <Pressable
             accessibilityRole="button"
@@ -59,6 +66,7 @@ const styles = StyleSheet.create({
   controles: {
     alignItems: "center",
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "space-between",
     marginTop: 20,
     gap: 12,
@@ -76,7 +84,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   botaoAtivo: { backgroundColor: "#166534" },
-  botaoPressionado: { backgroundColor: "#DCFCE7", borderColor: "#14532D", opacity: 0.96 },
+  botaoPressionado: { opacity: 0.75 },
   textoBotao: { color: "#166534", fontSize: 14, fontWeight: "700" },
   textoBotaoAtivo: { color: "#FFFFFF" },
   contagem: { color: "#64748B", fontSize: 14 },
