@@ -1,9 +1,29 @@
+<script setup>
+import { ref } from 'vue'
+
+const props = defineProps({
+  titulo: { type: String, required: true },
+  descricao: { type: String, required: true }
+})
+const emit = defineEmits(['interesse'])
+const interessado = ref(false)
+
+function marcarInteresse() {
+  if (interessado.value) return
+  interessado.value = true
+  emit('interesse', props.titulo)
+}
+</script>
+
 <template>
   <article class="project-card">
     <p class="label">Desafio inicial</p>
-    <h2>Identificar oportunidades</h2>
-    <p>Separar responsabilidades em componentes reutilizáveis e fáceis de manter ao longo do desenvolvimento.</p>
-    <button class="cta-button">Marcar interesse</button>
+    <h2>{{ props.titulo }}</h2>
+    <p>{{ props.descricao }}</p>
+    <button class="cta-button" type="button" :disabled="interessado" @click="marcarInteresse">
+      {{ interessado ? 'Interesse registrado' : 'Marcar interesse' }}
+    </button>
+    <p v-if="interessado" role="status" class="feedback">Interesse registrado nesta sessão.</p>
   </article>
 </template>
 
@@ -60,4 +80,6 @@ p {
   outline: 2px solid #10b981;
   outline-offset: 2px;
 }
+.cta-button:disabled { cursor: default; background: #475569; }
+.feedback { margin: 1rem 0 0; color: #166534; }
 </style>

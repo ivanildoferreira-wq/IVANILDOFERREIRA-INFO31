@@ -1,28 +1,20 @@
-# Backlog inicial
+# Backlog inicial — Projeto Integrador Web
 
-> Este é um exemplo inicial. A equipe deve adaptar as histórias ao problema escolhido e manter a ordem de prioridade.
+## P1 — Conhecer a proposta
+**Como** estudante visitante, **quero** ler o objetivo do projeto integrador **para** compreender sua missão e decidir como participar.
 
-## P1 — Entender a proposta
+**Critério observável:** o título e a descrição do projeto aparecem na primeira página.
 
-**Como** visitante, **quero** compreender a proposta **para** saber qual problema o projeto pretende resolver.
+## P2 — Manifestar interesse
+**Como** estudante interessado, **quero** marcar interesse na proposta **para** demonstrar que desejo acompanhar seu desenvolvimento.
 
-**Critério observável:** título e descrição aparecem sem erros na página.
+**Critério observável:** clicar em Marcar interesse atualiza o status sem recarregar a página.
 
-## P2 — Registrar interesse
+## P3 — Confirmar a participação
+**Como** visitante que clicou no botão, **quero** receber uma confirmação visível **para** ter certeza de que a interface reconheceu minha ação.
 
-**Como** visitante, **quero** marcar interesse **para** indicar que a proposta é relevante para mim.
+**Critério observável:** a mensagem de status personalizada é exibida após o clique e anunciada na região aria-live.
 
-**Critério observável:** o botão produz uma confirmação visível.
-
-## P3 — Receber retorno da ação
-
-**Como** visitante, **quero** visualizar uma mensagem **para** saber que meu clique foi reconhecido.
-
-**Critério observável:** o texto de status muda após o clique.
-
-## Ideias para depois
-
-- [ ] ________________________________________________________________
-- [ ] ________________________________________________________________
-- [ ] ________________________________________________________________
-
+## Ideias futuras
+- Receber sugestões de melhoria.
+- Exibir o resumo de interesses na sessão.
